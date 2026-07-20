@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSE Department Management</title>
+
+    <link rel="shortcut icon" href="top-wb-logo.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <a href="https://mahendratech.org/" target="_blank" class="logo" style="text-decoration: none; color: inherit; cursor: pointer;">
+
+            <!-- Replace with your college logo -->
+            <img src="logo.png" alt="MIT Logo">
+
+            <div>
+                <h2>Computer Science Engineering Department</h2>
+                <p>Mahendra Institute of Technology</p>
+            </div>
+
+        </a>
+
+        <div class="menu">
+
+            <div id="headerUserBadge" style="display: none;" onclick="window.location.href='profile.html'" title="Go to Profile">
+                <img id="headerUserPhoto" src="logo.png">
+                <span id="headerUserName">Name</span>
+            </div>
+
+            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle dark mode">
+                <!-- Icon will be set by JS -->
+            </button>
+
+            <button id="loginBtn" class="login"
+                onclick="window.location.href='login.html'">
+                Login
+            </button>
+
+            <button id="logoutBtn" class="logout" style="display: none;"
+                onclick="logoutUser()">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Banner -->
+
+    <section class="banner">
+
+        <h1>CSE Department Management System</h1>
+
+        <p>
+            Welcome to the Computer Science Engineering Department Portal.
+            This system is intended only for the HOD and Department Staff.
+        </p> 
+
+    </section>
+
+
+    <!-- Single Staff Details -->
+
+
+    <!-- HOD Details -->
+    <section class="department" id="hod-details-container" style="display: none;">
+        <h2>HOD Details</h2>
+        <div class="cards" id="hodDetailsList">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <!-- All Staff Details -->
+    <section class="department" id="all-staff-container" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto 20px auto; flex-wrap: wrap; gap: 10px;">
+            <h2 style="margin: 0; text-align: left;">All Staff Details</h2>
+            <button id="createStaffBtn" onclick="openCreateStaffModal()" style="display: none; padding: 10px 20px; background: var(--success-color); color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer;">
+                + Create New Staff Account
+            </button>
+        </div>
+        <input type="search" id="staffSearchInput" placeholder="Search for staff by name, designation, or ID..." style="width: 100%; max-width: 600px; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 16px; margin: 0 auto 20px auto; display: block; background-color: var(--bg-color); color: var(--text-color);">
+        <div class="cards" id="allStaffList">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <!-- Text Typing Space -->
+    <section class="department">
+        <h2>Notes & Announcements</h2>
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <textarea id="noteInput" rows="5" style="width: 100%; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 16px; margin-bottom: 15px; resize: vertical; background-color: var(--bg-color); color: var(--text-color);" placeholder="Type your notes or announcements here..."></textarea>
+            <br>
+            <button onclick="saveNote()" style="padding: 12px 25px; background: var(--primary-color); color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: 0.3s;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='brightness(1)'">Save Note</button>
+            <p id="savedNoteDisplay" class="profile-card" style="margin-top: 20px; font-size: 16px; text-align: left; display: none; white-space: pre-wrap;"></p>
+        </div>
+    </section>
+
+    <!-- Department Information -->
+
+    <section class="department">
+
+        <h2>Department Information</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>HOD</h3>
+                <p>
+                    Complete control over staff profiles,
+                    notices and department management.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Staff</h3>
+                <p>
+                    Staff members can update their own profile,
+                    upload a photo and manage personal details.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Notice Board</h3>
+                <p>
+                    Department announcements and updates
+                    will be displayed here.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Selected Staff Profile -->
+    <section class="department" id="single-staff-container" style="display: none;">
+        <h2 id="singleStaffHeader">Selected Staff Profile</h2>
+        <div class="profile-section">
+            <div class="profile-card" id="singleStaffCard">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        © 2026 Mahendra Institute of Technology
+        <br>
+
+        Computer Science Engineering Department
+        
+        <br><br>
+        <a href="#" onclick="showConfirmationModal('Are you sure you want to clear all data and start fresh? This will log you out and cannot be undone.', 'Reset Application Data').then(confirmed => { if (confirmed) { localStorage.clear(); location.reload(); } })">
+            Reset App Data
+        </a>
+
+    </footer>
+
+    <!-- Create Staff Modal -->
+    <div id="createStaffModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeCreateStaffModal()">&times;</span>
+            <h2>Create New Staff Account</h2>
+            <form id="createStaffForm">
+                <label for="newStaffUsername">Username</label>
+                <input type="text" id="newStaffUsername" required aria-required="true">
+
+                <label for="newStaffName">Full Name</label>
+                <input type="text" id="newStaffName" required aria-required="true">
+
+                <label for="newStaffRegId">Register ID (Optional)</label>
+                <input type="text" id="newStaffRegId">
+
+                <label for="newStaffDesignation">Designation</label>
+                <input type="text" id="newStaffDesignation" value="Assistant Professor" required aria-required="true">
+
+                <p style="font-size: 13px; color: #666; margin-top: 15px;">
+                    The initial password will be set to <strong>password123</strong>. The new staff member should change it after their first login.
+                </p>
+
+                <button type="submit" class="login-page-btn" style="margin-top: 15px;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="mock-db.js"></script>
+    <script src="utils.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

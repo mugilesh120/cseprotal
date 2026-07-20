@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Profile | CSE Department Management</title>
+
+     <link rel="shortcut icon" href="top-wb-logo.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="profile-body">
+
+<header>
+
+    <a href="https://mahendratech.org/" target="_blank" class="logo" style="text-decoration: none; color: inherit; cursor: pointer;">
+
+        <img src="logo.png" alt="MIT Logo">
+
+        <div>
+            <h2>Computer Science Engineering Department</h2>
+            <p>Mahendra Institute of Technology</p>
+        </div>
+
+    </a>
+
+    <button id="theme-toggle" class="theme-toggle-btn" title="Toggle dark mode">
+        <!-- Icon will be set by JS -->
+    </button>
+
+</header>
+
+<div class="profile-container">
+
+    <div class="profile-box">
+
+        <h2>Staff Profile</h2>
+
+        <p>Upload your photo and complete your profile.</p>
+
+        <div class="image-area">
+
+            <img
+                src="logo.png"
+                id="previewImage"
+                class="profile-image"
+                alt="Profile">
+
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:10px; align-items:center;">
+            <label class="upload-btn" style="width:170px; text-align:center;">
+
+                Upload Photo
+
+                <input
+                    type="file"
+                    id="photo"
+                    accept="image/*"
+                    onchange="previewPhoto(event)"
+                    hidden>
+
+            </label>
+
+            <button id="removePhotoBtn" class="upload-btn" style="display:none; width:170px;">
+                Remove Photo
+            </button>
+        </div>
+
+        <form id="profileForm">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter Full Name"
+                aria-required="true"
+                required>
+
+            <label>Register ID</label>
+
+            <input
+                type="text"
+                id="regid"
+                placeholder="Enter Register ID"
+                aria-required="true"
+                required>
+
+            <label>Department</label>
+
+            <input
+                type="text"
+                id="department"
+                value="Computer Science Engineering"
+                readonly>
+
+            <label>Designation</label>
+
+            <select id="designation" required aria-required="true">
+
+                <option value="">Select Designation</option>
+
+                <option>Head of Department (HOD)</option>
+
+                <option>Professor</option>
+
+                <option>Associate Professor</option>
+
+                <option>Assistant Professor</option>
+
+                <option>Lab Instructor</option>
+
+            </select>
+
+            <label>Current Class / Location</label>
+
+            <input
+                type="text"
+                id="currentClass"
+                placeholder="e.g. 2nd Year CSE, Room 402">
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter Email Address">
+
+            <label>Phone Number</label>
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter Mobile Number">
+
+            <button
+                type="submit"
+                class="save-btn">
+
+                Save Profile
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <button
+            class="back-btn"
+            onclick="window.location.href='index.html'">
+
+            Back to Home
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="profile-container" style="padding-top: 0;">
+    <div class="profile-box">
+        <form id="passwordForm">
+            <fieldset>
+                <legend style="font-size: 24px; font-weight: bold; color: var(--text-color); margin-bottom: 15px; width: 100%; text-align: center;">Change Password</legend>
+
+                <label for="oldPassword">Old Password</label>
+                <input type="password" id="oldPassword" placeholder="Enter your current password" required aria-required="true" autocomplete="current-password">
+
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" placeholder="Enter a new password (min. 6 characters)" required aria-required="true" autocomplete="new-password">
+
+                <button type="submit" class="save-btn" style="background-color: var(--profile-accent);">
+                    Update Password
+                </button>
+            </fieldset>
+        </form>
+    </div>
+</div>
+
+<script src="mock-db.js"></script>
+<script src="utils.js"></script>
+<script src="profile.js"></script>
+
+</body>
+</html>
